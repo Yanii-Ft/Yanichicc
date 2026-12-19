@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Yanichic.py - Calzados femeninos, elegancia y comodidad en Paraguay."
+    />
+
+    <title>Yanichic.py | Calzados femeninos</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Iconos -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <header class="header">
+      <nav class="navbar container">
+        <a href="#inicio" class="logo">
+          Yani<span>chic</span><small>.py</small>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#nosotros">Sobre nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+
+        <a
+          href="https://wa.me/595976534467"
+          target="_blank"
+          class="nav-whatsapp"
+        >
+          <i class="fa-brands fa-whatsapp"></i>
+          Consultar
+        </a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <span class="eyebrow">YANICHIC.PY · TIENDA ONLINE</span>
+
+        <h1>
+          Tu estilo comienza<br />
+          <span>con el calzado perfecto.</span>
+        </h1>
+
+        <p>
+          Descubrí nuestra colección de calzados femeninos. Diseños que combinan
+          elegancia, comodidad y estilo para acompañarte en cada momento.
+        </p>
+
+        <a href="#catalogo" class="btn-primary">
+          Explorar colección
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+        <div class="hero-note">
+          <i class="fa-solid fa-heart"></i>
+          Envíos a todo Paraguay
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=1000"
+          alt="Colección de calzados femeninos"
+        />
+        <div class="floating-card">
+          <span>Elegancia en cada paso</span>
+          <i class="fa-solid fa-heart"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="benefits container">
+      <div class="benefit">
+        <i class="fa-solid fa-truck-fast"></i>
+        <div>
+          <h3>Envíos nacionales</h3>
+          <p>Llegamos a todo Paraguay</p>
+        </div>
+      </div>
+
+      <div class="benefit">
+        <i class="fa-regular fa-heart"></i>
+        <div>
+          <h3>Estilo y elegancia</h3>
+          <p>Modelos para cada ocasión</p>
+        </div>
+      </div>
+
+      <div class="benefit">
+        <i class="fa-brands fa-whatsapp"></i>
+        <div>
+          <h3>Atención personalizada</h3>
+          <p>Pedidos directos por WhatsApp</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="catalog section-padding" id="catalogo">
+      <div class="section-heading">
+        <span class="eyebrow">NUESTRA COLECCIÓN</span>
+        <h2>Encontrá tu próximo <span>favorito</span></h2>
+        <p>Descubrí los modelos disponibles en Yanichic.py.</p>
+      </div>
+
+      <div class="catalog-toolbar">
+        <span>Calzados seleccionados para vos</span>
+        <span id="product-count"></span>
+      </div>
+
+      <div class="products-grid" id="products-grid">
+        <!-- Los productos se generan desde script.js -->
+      </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section class="about section-padding" id="nosotros">
+      <div class="about-image">
+        <img
+          src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900"
+          alt="Estilo y moda femenina"
+        />
+      </div>
+
+      <div class="about-content">
+        <span class="eyebrow">CONOCÉ NUESTRA MARCA</span>
+
+        <h2>Más que calzados,<br /><span>una forma de expresarte.</span></h2>
+
+        <p>
+          En Yanichic.py creemos que cada detalle cuenta. Seleccionamos modelos
+          femeninos que combinan estilo, delicadeza y comodidad.
+        </p>
+
+        <p>
+          Queremos acompañarte en cada paso, ofreciéndote opciones para que
+          encuentres ese calzado que representa tu personalidad.
+        </p>
+
+        <a
+          href="https://wa.me/595976534467"
+          target="_blank"
+          class="btn-outline"
+        >
+          Conocé nuestra tienda
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact-section" id="contacto">
+      <div class="contact-content">
+        <span class="eyebrow">ESTAMOS PARA VOS</span>
+
+        <h2>¿Tenés alguna consulta?</h2>
+
+        <p>Escribinos y te ayudamos a encontrar el modelo ideal para vos.</p>
+
+        <a
+          href="https://wa.me/595976534467"
+          target="_blank"
+          class="btn-primary"
+        >
+          <i class="fa-brands fa-whatsapp"></i>
+          Contactar por WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- DISEÑO WEB -->
+    <section class="web-design container">
+      <div class="web-design-content">
+        <div class="design-icon">
+          <i class="fa-solid fa-laptop-code"></i>
+        </div>
+
+        <div>
+          <span class="eyebrow">DISEÑO WEB PARA EMPRENDEDORES</span>
+
+          <h2>¿Te gusta esta web?</h2>
+
+          <p>
+            Diseño páginas así de lindas para tu emprendimiento. Dale a tu
+            negocio una presencia online profesional.
+          </p>
+        </div>
+
+        <a
+          href="https://wa.me/595976534467?text=Hola%21%20Vi%20la%20web%20de%20Yanichic.py%20y%20me%20gustar%C3%ADa%20cotizar%20una%20p%C3%A1gina%20para%20mi%20emprendimiento"
+          target="_blank"
+          class="btn-primary"
+        >
+          Solicitar presupuesto
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-content container">
+        <div class="footer-brand">
+          <a href="#inicio" class="logo">
+            Yani<span>chic</span><small>.py</small>
+          </a>
+
+          <p>Elegancia y estilo en cada paso.</p>
+        </div>
+
+        <div class="footer-social">
+          <h3>Seguinos</h3>
+
+          <div class="social-links">
+            <a
+              href="https://www.instagram.com/yanichic.py/"
+              target="_blank"
+              aria-label="Instagram"
+            >
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a
+              href="https://www.tiktok.com/"
+              target="_blank"
+              aria-label="TikTok"
+            >
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+
+            <a
+              href="https://wa.me/595976534467"
+              target="_blank"
+              aria-label="WhatsApp"
+            >
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          © <span id="year"></span> Yanichic.py. Todos los derechos reservados.
+        </p>
+        <p>Hecho con <i class="fa-solid fa-heart"></i></p>
+      </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE WHATSAPP -->
+    <a
+      href="https://wa.me/595976534467"
+      target="_blank"
+      class="floating-whatsapp"
+      aria-label="Contactar por WhatsApp"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+  </body>
+</html>
