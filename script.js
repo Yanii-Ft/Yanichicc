@@ -3,139 +3,81 @@
 ================================= */
 
 // Número de WhatsApp de Yanichic.py
-const whatsappNumber = '595976534467';
+const whatsappNumber = '595976533467';
 
-// Productos de ejemplo
+// Carpetas de tus fotos en GitHub
+const repo = 'https://github.com/Yanii-Ft/Yanichicc/blob/';
+const v1 = repo + '8d0243e8b29c7a8c2708ea7c16145ac1cc38518e/';
+const v2 = repo + '78072f71bbb139b9a8f84a2e3c7227d485737743/';
+const raw1 = 'https://raw.githubusercontent.com/Yanii-Ft/Yanichicc/8d0243e8b29c7a8c2708ea7c16145ac1cc38518e/';
+
+/* ==============================
+   PRODUCTOS
+   Precios sin puntos: 130000
+================================= */
+
 const products = [
-  {
-    name: 'Sandalia Elegance',
-    price: 180000,
-    sizes: '35, 36, 37, 38, 39',
-    image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600',
-    tag: 'DESTACADO',
-  },
-
-  {
-    name: 'Sandalia Nude',
-    price: 165000,
-    sizes: '35, 36, 37, 38',
-    image: 'https://images.unsplash.com/photo-1562273138-f46be4ebdf33?w=600',
-    tag: 'NUEVO',
-  },
-
-  {
-    name: 'Tacones Clásicos',
-    price: 195000,
-    sizes: '36, 37, 38, 39',
-    image: 'https://images.unsplash.com/photo-1515347619252-60a4bf4fff4f?w=600',
-    tag: 'DESTACADO',
-  },
-
-  {
-    name: 'Sandalia Chic',
-    price: 175000,
-    sizes: '35, 36, 37, 38, 39',
-    image: 'https://images.unsplash.com/photo-1560343090-f0409e92791a?w=600',
-    tag: 'POPULAR',
-  },
-
-  {
-    name: 'Sandalia Minimal',
-    price: 160000,
-    sizes: '35, 36, 37, 38',
-    image: 'https://images.unsplash.com/photo-1512374382149-233c42b6a83b?w=600',
-    tag: 'NUEVO',
-  },
-
-  {
-    name: 'Tacón Dorado',
-    price: 210000,
-    sizes: '36, 37, 38, 39',
-    image: 'https://images.unsplash.com/photo-1535043934128-cf0b28d3e77f?w=600',
-    tag: 'EXCLUSIVO',
-  },
+  { name: 'Sandalia BEIRA RIO', price: 130000, sizes: '36', tag: 'CASUAL', image: raw1 + 'beirasand.jpeg' },
+  { name: 'PAPETE MOLECA NEGRO', price: 140000, sizes: '37', tag: 'DESTACADO', image: v1 + 'moleblack.jpeg' },
+  { name: 'PAPETE MOLECA NUDE', price: 140000, sizes: '37', tag: 'DESTACADO', image: v1 + 'molenud.jpeg' },
+  { name: 'Sandalia Chic VIAMARTE', price: 150000, sizes: '38', tag: 'POPULAR', image: v1 + 'viamarte.jpeg' },
+  { name: 'RASTRERA VIZZANO - BLANCO CON ANIMAL PRINT', price: 130000, sizes: '37', tag: 'NUEVO', image: v1 + 'vizaanimalprint.jpeg' },
+  { name: 'RASTRERA VIZZANO - CACAO CON HEBILLA DORADA', price: 130000, sizes: '35, 39', tag: 'NUEVO', image: v1 + 'vizacacao.jpeg' },
+  { name: 'RASTRERA VIZZANO - MARRON CON DORADO', price: 130000, sizes: '38, 40', tag: 'NUEVO', image: v2 + 'vizamardora.jpeg' },
+  { name: 'RASTRERA VIZZANO - MOCCA', price: 130000, sizes: '37', tag: 'NUEVO', image: v2 + 'vizamocca.jpeg' },
+  { name: 'TACO VIZZANO - BLANCO', price: 160000, sizes: '38', tag: 'SOFISTICADO', image: v2 + 'vizzatacoblanco.jpeg' },
+  { name: 'TACO VIZZANO - NEGRO', price: 160000, sizes: '37', tag: 'FAVORITO', image: v2 + 'vizzataconegro.jpeg' },
+  { name: 'TACO VIZZANO - NUDE', price: 160000, sizes: '39', tag: 'VERSÁTIL', image: v2 + 'vizzataconude.jpeg' },
 ];
 
 /* ==============================
-   FORMATEAR PRECIOS
+   AYUDAS
 ================================= */
 
 function formatPrice(price) {
   return 'Gs. ' + price.toLocaleString('es-PY');
 }
 
+// Un link ".../blob/..." abre una página, no la foto:
+// acá se convierte al link directo de la imagen.
+function imageUrl(url) {
+  return url
+    .replace('https://github.com/', 'https://raw.githubusercontent.com/')
+    .replace('/blob/', '/');
+}
+
 /* ==============================
    GENERAR CATÁLOGO
 ================================= */
 
-const productsGrid = document.getElementById('products-grid');
-
 function renderProducts() {
-  productsGrid.innerHTML = '';
+  const grid = document.getElementById('products-grid');
+  const whatsappLink = `https://wa.me/${whatsappNumber}?s=t`;
 
-  products.forEach((product) => {
-    const message = `Hola Yanichic.py! Me interesa el modelo ${product.name}`;
-
-    const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-      message
-    )}`;
-
-    const card = document.createElement('article');
-
-    card.className = 'product-card';
-
-    card.innerHTML = `
-
-      <div class="product-image">
-
-        <img
-          src="${product.image}"
-          alt="${product.name}"
-          loading="lazy"
-        >
-
-        <span class="product-tag">
-          ${product.tag}
-        </span>
-
-      </div>
-
-      <div class="product-info">
-
-        <h3>${product.name}</h3>
-
-        <div class="product-price">
-          ${formatPrice(product.price)}
+  grid.innerHTML = products
+    .map(
+      (product) => `
+      <article class="product-card">
+        <div class="product-image">
+          <img src="${imageUrl(product.image)}" alt="${product.name}" loading="lazy">
+          <span class="product-tag">${product.tag}</span>
         </div>
-
-        <div class="product-sizes">
-          Talles disponibles:
-          <strong>${product.sizes}</strong>
+        <div class="product-info">
+          <h3>${product.name}</h3>
+          <div class="product-price">${formatPrice(product.price)}</div>
+          <div class="product-sizes">
+            Talles disponibles: <strong>${product.sizes}</strong>
+          </div>
+          <a href="${whatsappLink}" target="_blank" rel="noopener noreferrer" class="product-button">
+            <i class="fa-brands fa-whatsapp"></i>
+            Pedir por WhatsApp
+          </a>
         </div>
+      </article>`
+    )
+    .join('');
 
-        <a
-          href="${whatsappLink}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="product-button"
-        >
-
-          <i class="fa-brands fa-whatsapp"></i>
-
-          Pedir por WhatsApp
-
-        </a>
-
-      </div>
-
-    `;
-
-    productsGrid.appendChild(card);
-  });
-
-  document.getElementById(
-    'product-count'
-  ).textContent = `${products.length} modelos`;
+  document.getElementById('product-count').textContent = `${products.length} modelos`;
 }
 
 /* ==============================
@@ -145,36 +87,23 @@ function renderProducts() {
 const menuToggle = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
 
-menuToggle.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('active');
-
+function setMenu(isOpen) {
+  navLinks.classList.toggle('active', isOpen);
   menuToggle.setAttribute('aria-expanded', isOpen);
+  menuToggle.innerHTML = `<i class="fa-solid ${isOpen ? 'fa-xmark' : 'fa-bars'}"></i>`;
+}
 
-  menuToggle.innerHTML = isOpen
-    ? '<i class="fa-solid fa-xmark"></i>'
-    : '<i class="fa-solid fa-bars"></i>';
+menuToggle.addEventListener('click', () => {
+  setMenu(!navLinks.classList.contains('active'));
 });
 
-// Cerrar menú al seleccionar una sección
-
-document.querySelectorAll('.nav-links a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('active');
-
-    menuToggle.setAttribute('aria-expanded', 'false');
-
-    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-  });
+navLinks.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => setMenu(false));
 });
 
 /* ==============================
-   AÑO AUTOMÁTICO
+   INICIO
 ================================= */
 
 document.getElementById('year').textContent = new Date().getFullYear();
-
-/* ==============================
-   INICIALIZAR TIENDA
-================================= */
-
 renderProducts();
